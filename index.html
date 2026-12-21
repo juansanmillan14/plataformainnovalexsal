@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma Innovalexsal — Protocolos Procesales Penales de Salta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216-3" />
+</head>
+<body class="auth-locked">
+  <!-- Interfaz de Acceso (Video Background 360° + Usuario y Contraseña) -->
+  <div id="loginGate" class="login-gate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <video id="loginBgVideo" class="login-bg-video" autoplay muted loop playsinline preload="auto" poster="assets/bg-innovalexsal.jpg">
+      <source src="assets/login-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="login-scrim" aria-hidden="true"></div>
+
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="login-emblem" aria-hidden="true">⚖️</div>
+          <span class="login-eyebrow">Acceso Institucional Seguro</span>
+          <h1 id="loginTitle" class="login-title">Plataforma Innovalexsal</h1>
+          <p class="login-subtitle">Protocolos Procesales Penales de Salta · CPP Ley 8.520 &amp; Acordada Nº 14565</p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="login-field">
+            <label for="loginUser">Usuario</label>
+            <div class="login-input-wrap">
+              <span class="login-input-icon" aria-hidden="true">👤</span>
+              <input id="loginUser" name="username" type="text" class="login-input" placeholder="Ingresa tu usuario" autocomplete="username" required />
+            </div>
+          </div>
+
+          <div class="login-field">
+            <label for="loginPass">Contraseña</label>
+            <div class="login-input-wrap">
+              <span class="login-input-icon" aria-hidden="true">🔒</span>
+              <input id="loginPass" name="password" type="password" class="login-input" placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+              <button id="togglePassBtn" type="button" class="login-eye-btn" aria-label="Mostrar contraseña">👁️</button>
+            </div>
+          </div>
+
+          <label class="login-remember">
+            <input id="loginRemember" type="checkbox" checked />
+            <span>Recordar sesión en este navegador</span>
+          </label>
+
+          <div id="loginError" class="login-error" role="alert" hidden></div>
+
+          <button id="loginSubmitBtn" type="submit" class="btn btn-gold login-submit-btn">
+            Ingresar a Plataforma Innovalexsal →
+          </button>
+        </form>
+
+        <div class="login-footer-sig">
+          <span>⚖️ Creado by <strong>Dr. Juan Pedro San Millan Roberts</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera Institucional -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">⚖️</div>
+        <div>
+          <h1 class="brand-title">Plataforma Innovalexsal</h1>
+          <p class="brand-subtitle">Línea de Tiempo, Plazos y Agente Procesal Penal de Salta · CPP Ley 8520 (Act. Mayo 2026) &amp; Acordada Nº 14565</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="activeUserPill" class="status-pill" hidden title="Usuario autenticado">
+          <span>👤</span>
+          <span id="activeUserName">Usuario</span>
+        </div>
+        <div id="liveStatusPill" class="status-pill" title="Estado de conexión con Gemini Notebook">
+          <span class="status-dot"></span>
+          <span id="liveStatusText">Base Normativa Local</span>
+        </div>
+        <button id="themeToggle" class="btn btn-ghost btn-sm" type="button">☀️ Modo Claro</button>
+        <button id="openLexsaliTopBtn" class="btn btn-lexsali btn-sm" type="button">🎓 Aprender con Lexsali</button>
+        <button id="openAgentTopBtn" class="btn btn-gold btn-sm" type="button">✨ Agente Innovalexsal</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button" hidden title="Cerrar sesión">🚪 Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel de Indicadores Normativos -->
+    <section class="hero-strip" aria-label="Resumen normativo">
+      <article class="kpi-card" style="--accent: #1d4ed8">
+        <span class="kpi-label">Sistema Acusatorio Adversarial</span>
+        <span class="kpi-value">4 Oficinas Judiciales</span>
+        <span class="kpi-note">OfiJu Gar · OfiJu Jui · OfiJu Imp · OfiJu Eje (Acordada 14565)</span>
+      </article>
+      <article class="kpi-card" style="--accent: #8b1e3f">
+        <span class="kpi-label">Plazos Verificados</span>
+        <span class="kpi-value">33 Hitos y Términos</span>
+        <span class="kpi-note">Desde Inmediato / 24 hs hasta 3 años (6 en complejos)</span>
+      </article>
+      <article class="kpi-card" style="--accent: #c99a3b">
+        <span class="kpi-label">Regla de Cómputo (Art. 171)</span>
+        <span class="kpi-value">Hábiles vs. Corridos</span>
+        <span class="kpi-note">Horas y cautelares: corridos · Días: hábiles + 2 hs de gracia</span>
+      </article>
+      <article class="kpi-card" style="--accent: #047857">
+        <span class="kpi-label">Agente Acompañante</span>
+        <span class="kpi-value">Innovalexsal AI</span>
+        <span class="kpi-note">Guía por rol + conexión directa a Gemini Notebook</span>
+      </article>
+    </section>
+
+    <!-- Barra de Navegación Horizontal -->
+    <nav class="nav-tabs nav-tabs-horizontal" role="tablist" aria-label="Módulos de Plataforma Innovalexsal">
+      <button class="tab-btn active" data-tab="timeline" role="tab" aria-selected="true" title="4 rutas y 16 hitos penales">
+        <span class="tab-icon">🗺️</span>
+        <span>Línea de Tiempo</span>
+      </button>
+      <button class="tab-btn" data-tab="flowcharts" role="tab" aria-selected="false" title="5 circuitos interactivos y decisiones">
+        <span class="tab-icon">📊</span>
+        <span>Diagramas de Flujo</span>
+      </button>
+      <button class="tab-btn" data-tab="principles" role="tab" aria-selected="false" title="Arts. 1º a 16 · Ley 8.520">
+        <span class="tab-icon">⚖️</span>
+        <span>Principios del CPP</span>
+      </button>
+      <button class="tab-btn" data-tab="deadlines" role="tab" aria-selected="false" title="33 términos del CPP y Ac. 14565">
+        <span class="tab-icon">⏱️</span>
+        <span>Matriz de Plazos</span>
+      </button>
+      <button class="tab-btn" data-tab="calculator" role="tab" aria-selected="false" title="Hábiles, corridos y feriados Salta">
+        <span class="tab-icon">🧮</span>
+        <span>Calculadora Art. 171</span>
+      </button>
+      <button class="tab-btn" data-tab="protocols" role="tab" aria-selected="false" title="Anexos I–IV y simulador sorteo">
+        <span class="tab-icon">🏛️</span>
+        <span>Protocolos OfiJu &amp; OGA</span>
+      </button>
+      <button class="tab-btn" data-tab="agent" role="tab" aria-selected="false" title="Asistente por rol + Gemini Live">
+        <span class="tab-icon">🤖</span>
+        <span>Agente Innovalexsal</span>
+      </button>
+      <button class="tab-btn tab-btn-lexsali" data-tab="lexsali" role="tab" aria-selected="false" title="Aprende cada proceso paso a paso">
+        <span class="tab-icon">🎓</span>
+        <span>Tutor Lexsali</span>
+      </button>
+    </nav>
+
+    <!-- Contenedor Principal (Ancho Completo) -->
+    <div class="workspace-main">
+        <!-- =========================================================
+             TAB 1: LÍNEA DE TIEMPO INTERACTIVA
+             ========================================================= -->
+        <section id="tab-timeline" class="tab-panel active">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Línea de Tiempo del Proceso Penal de Salta</h2>
+              <p class="section-desc">Selecciona una ruta procesal y haz clic en cada etapa para inspeccionar protocolos de la Acordada 14565, plazos exactos, actores y ejemplos prácticos.</p>
+            </div>
+          </div>
+
+          <div id="routeGrid" class="route-grid"></div>
+
+          <div class="timeline-layout">
+            <div id="timelineTrack" class="timeline-track"></div>
+            <aside id="stepDetailPanel" class="detail-panel" aria-live="polite"></aside>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 1A: DIAGRAMAS DE FLUJO INTERACTIVOS
+             ========================================================= -->
+        <section id="tab-flowcharts" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Diagramas de Flujo de los Procesos Penales de Salta</h2>
+              <p class="section-desc">Visualiza las bifurcaciones, decisiones y circuitos de cada Oficina Judicial (Acordada Nº 14565 y CPP Ley 8.520). Haz clic en cualquier bloque o rombo de decisión para ver su detalle normativo.</p>
+            </div>
+            <div class="flowchart-tools">
+              <button id="flowZoomOutBtn" class="btn btn-outline btn-sm" type="button" title="Alejar">➖</button>
+              <span id="flowZoomLabel" class="deadline-chip">100%</span>
+              <button id="flowZoomInBtn" class="btn btn-outline btn-sm" type="button" title="Acercar">➕</button>
+              <button id="flowDownloadBtn" class="btn btn-gold btn-sm" type="button">⬇ Descargar SVG</button>
+            </div>
+          </div>
+
+          <div id="flowchartSelector" class="flowchart-selector" role="tablist" aria-label="Elegir diagrama de flujo"></div>
+
+          <div class="flowchart-legend">
+            <span><i class="legend-dot bg-OFIJU_GAR"></i> OfiJu Gar (Anexo I)</span>
+            <span><i class="legend-dot bg-OFIJU_JUI"></i> OfiJu Jui (Anexo II)</span>
+            <span><i class="legend-dot bg-OFIJU_IMP"></i> OfiJu Imp (Anexo III)</span>
+            <span><i class="legend-dot bg-OFIJU_EJE"></i> OfiJu Eje (Anexo IV)</span>
+            <span><i class="legend-dot bg-TODAS"></i> Decisión / OGA Transversal</span>
+          </div>
+
+          <div class="flowchart-stage-wrap">
+            <div id="flowchartMeta" class="flowchart-meta"></div>
+            <div id="flowchartCanvas" class="flowchart-canvas"></div>
+          </div>
+
+          <aside id="flowchartInspector" class="flowchart-inspector card" aria-live="polite"></aside>
+        </section>
+
+        <!-- =========================================================
+             TAB 1B: PRINCIPIOS Y GARANTÍAS DEL CÓDIGO PROCESAL PENAL
+             ========================================================= -->
+        <section id="tab-principles" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Principios y Garantías del Código Procesal Penal de Salta</h2>
+              <p class="section-desc">Toca cualquier tarjeta para girarla y consultar el texto normativo de la Ley 8.520 (Nuevo Código 2026) y su aplicación operativa en la Acordada Nº 14565.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+              <button id="flipAllPrinciplesBtn" class="btn btn-outline btn-sm" type="button">🔄 Dar vuelta todas</button>
+              <span id="principlesCount" class="deadline-chip"></span>
+            </div>
+          </div>
+
+          <div class="principles-toolbar">
+            <input id="searchPrinciples" class="input" type="search" placeholder="🔎 Buscar principio o garantía, ej: oralidad, inocencia, reiterancia, non bis in idem, mediación, jurados..." />
+            <div id="principlesFilterPills" class="pill-group" role="group" aria-label="Filtrar bloque normativo">
+              <button type="button" class="filter-pill active" data-group="ALL">Todos</button>
+              <button type="button" class="filter-pill" data-group="acusatorio">Art. 2º · Acusatorio (9)</button>
+              <button type="button" class="filter-pill" data-group="garantias">Art. 1º · Garantías (12)</button>
+              <button type="button" class="filter-pill" data-group="estructura">Arts. 3º–4º · Conflictos y Jurados</button>
+              <button type="button" class="filter-pill" data-group="disponibilidad">Arts. 9º–16 · Disponibilidad</button>
+            </div>
+          </div>
+
+          <div id="principlesContainer"></div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: MATRIZ DE PLAZOS
+             ========================================================= -->
+        <section id="tab-deadlines" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Matriz Completa de Plazos (Código 2026 + Acordada 14565)</h2>
+              <p class="section-desc">Filtra por oficina judicial, unidad de tiempo o tipo de cómputo y calcula cualquier vencimiento con un clic.</p>
+            </div>
+            <span id="deadlinesCount" class="deadline-chip"></span>
+          </div>
+
+          <div class="filter-bar">
+            <input id="searchDeadlines" class="input" type="search" placeholder="🔎 Buscar por artículo, acto procesal, ej: 72 horas, abreviado, apelación, 329..." />
+            <select id="filterOfiju" class="select">
+              <option value="ALL">Todas las Oficinas (OfiJu)</option>
+              <option value="OFIJU_GAR">Anexo I — OfiJu Gar (Garantías)</option>
+              <option value="OFIJU_JUI">Anexo II — OfiJu Jui (Juicio)</option>
+              <option value="OFIJU_IMP">Anexo III — OfiJu Imp (Impugnación)</option>
+              <option value="OFIJU_EJE">Anexo IV — OfiJu Eje (Ejecución)</option>
+              <option value="TODAS">Transversales (Todas)</option>
+            </select>
+            <select id="filterCategory" class="select">
+              <option value="ALL">Todas las escalas</option>
+              <option value="inmediato">Inmediato</option>
+              <option value="diario">Diario / Semanal</option>
+              <option value="horas">En Horas (24 / 48 / 72 hs)</option>
+              <option value="dias">En Días (3 / 5 / 10 / 20 d)</option>
+              <option value="meses">En Meses (180 días)</option>
+              <option value="anios">En Años (1 / 2 / 3 / 6 años)</option>
+            </select>
+            <select id="filterComp" class="select">
+              <option value="ALL">Todo tipo de cómputo</option>
+              <option value="habiles">Días hábiles</option>
+              <option value="corridos">Horas / Días corridos</option>
+              <option value="inmediato">Inmediato</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="deadlines-table">
+              <thead>
+                <tr>
+                  <th>Plazo</th>
+                  <th>Cómputo</th>
+                  <th>Oficina / Etapa</th>
+                  <th>Acto Procesal / Supuesto</th>
+                  <th>Normativa Exacta</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="deadlinesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: CALCULADORA DE PLAZOS ART. 171
+             ========================================================= -->
+        <section id="tab-calculator" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Calculadora de Vencimientos Procesales (Art. 171 y Art. 399 CPP)</h2>
+              <p class="section-desc">Aplica automáticamente cómputo de horas corridas, días hábiles con feriados nacionales y provinciales de Salta 2026 (Batalla de Salta, Güemes, Milagro) y plazo de gracia.</p>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="card">
+              <div class="form-group">
+                <label class="form-label" for="calcDeadlineSelect">Supuesto Procesal</label>
+                <select id="calcDeadlineSelect" class="select"></select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="calcStartDate">Fecha del hecho o notificación</label>
+                  <input id="calcStartDate" class="input" type="date" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="calcStartTime">Hora (clave para plazos en horas)</label>
+                  <input id="calcStartTime" class="input" type="time" value="09:00" />
+                </div>
+              </div>
+
+              <label class="toggle-row">
+                <input id="calcComplexToggle" type="checkbox" />
+                <div>
+                  <strong>Procedimiento Complejo autorizado (Arts. 398–399 CPP)</strong>
+                  <div style="font-size: 0.78rem; color: var(--text-muted)">Duplica plazos de partes, audiencias, deliberación e impugnaciones; IPP a 2 años (+1) y proceso a 6 años.</div>
+                </div>
+              </label>
+
+              <label class="toggle-row">
+                <input id="calcFeriaToggle" type="checkbox" />
+                <div>
+                  <strong>Excluir Feria Judicial de Salta (Enero / Invierno)</strong>
+                  <div style="font-size: 0.78rem; color: var(--text-muted)">Aplica únicamente a plazos de días hábiles (no afecta horas corridas ni medidas cautelares).</div>
+                </div>
+              </label>
+
+              <button id="calcRunBtn" class="btn btn-primary" style="width: 100%; margin-top: 6px" type="button">🧮 Calcular Vencimiento Exacto</button>
+            </div>
+
+            <div id="calcResultCard" class="card" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 4: PROTOCOLOS OFIJU & SIMULADOR OGA
+             ========================================================= -->
+        <section id="tab-protocols" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Protocolos de las 4 Unidades OfiJu (Acordada Nº 14565)</h2>
+              <p class="section-desc">Arquitectura del modelo de gestión por Colegios de Jueces, Carpeta Judicial Digital (CJD), Providencias de Mero Trámite y Simulador de Sorteo OGA.</p>
+            </div>
+          </div>
+
+          <div id="anexosGrid" class="anexos-grid"></div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3 style="margin-top:0; font-family: var(--font-serif)">✅ Providencias de Mero Trámite — OfiJu (Art. 50 inc. b CPP)</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted)">Facultades comunes de los funcionarios en Garantías, Juicio, Impugnación y Ejecución:</p>
+              <ul id="ofijuProvidenciasList" class="anexo-list"></ul>
+            </div>
+
+            <div class="card" style="border-top: 4px solid #b91c1c">
+              <h3 style="margin-top:0; font-family: var(--font-serif)">🔒 Firma Exclusiva del Juez Competente</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted)">Límite estricto de delegación administrativa (Anexos I, II, III y IV):</p>
+              <ul id="juezExclusivoList" class="anexo-list"></ul>
+              <div class="example-box" style="margin-top:14px">
+                <strong>Regla de Oro de Archivo y Audiencias:</strong> El video oficial de la OfiJu reemplaza toda transcripción (acta sucinta con link). Ninguna causa puede archivarse sin destino definitivo de bienes secuestrados (Ley 7838) y pronunciamiento sobre costas.
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulador Interactivo OGA -->
+          <div class="card">
+            <div class="section-head" style="margin-bottom: 10px">
+              <div>
+                <h3 style="margin:0; font-family: var(--font-serif); font-size: 1.3rem">🎲 Simulador del Sistema de Gestión de Flujo de Casos (OGA)</h3>
+                <p class="section-desc">Prueba en vivo la regla auditable de la Acordada 14565: Exclusiones (licencia/Art. 59) → Top 4 menor carga horaria → Top 2 menos audiencias → Sorteo aleatorio.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button id="ogaResetBtn" class="btn btn-outline btn-sm" type="button">🔄 Generar Nuevo Colegio</button>
+                <button id="ogaRunBtn" class="btn btn-primary btn-sm" type="button">▶ Ejecutar Sorteo OGA</button>
+              </div>
+            </div>
+            <div id="ogaLog" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px"></div>
+            <div id="ogaJudgePool" class="judge-pool"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 5: AGENTE INNOVALEXSAL
+             ========================================================= -->
+        <section id="tab-agent" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Agente Innovalexsal — Acompañamiento Procesal Penal</h2>
+              <p class="section-desc">Asistente interactivo adaptado a tu rol procesal, con guías paso a paso para escenarios críticos y consulta profunda opcional a tu cuaderno en Gemini Notebook.</p>
+            </div>
+            <button id="exportChatBtn" class="btn btn-outline btn-sm" type="button">📋 Copiar Resumen de Sesión</button>
+          </div>
+
+          <div class="agent-layout">
+            <div style="display:flex; flex-direction:column; gap:16px">
+              <div class="card" style="padding:16px">
+                <h4 style="margin:0 0 10px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft)">1. Tu Rol en el Proceso</h4>
+                <div id="roleList" class="role-list"></div>
+              </div>
+
+              <div class="card" style="padding:16px">
+                <h4 style="margin:0 0 10px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft)">2. Asistente Guiado (Escenarios Reales)</h4>
+                <div id="scenarioList"></div>
+              </div>
+            </div>
+
+            <div class="chat-box">
+              <div class="chat-header">
+                <div>
+                  <strong>🤖 Agente Innovalexsal</strong>
+                  <div id="agentRoleSubtitle" style="font-size:0.75rem; color:#cbd5e1">Enfoque: Operador OfiJu / OGA</div>
+                </div>
+                <label style="display:flex; align-items:center; gap:7px; font-size:0.78rem; cursor:pointer; background:rgba(255,255,255,0.12); padding:6px 10px; border-radius:8px">
+                  <input id="liveNotebookToggle" type="checkbox" />
+                  <span>Consulta Profunda Gemini Notebook</span>
+                </label>
+              </div>
+
+              <div id="chatMessages" class="chat-messages"></div>
+
+              <div class="quick-prompts">
+                <button class="quick-chip" data-prompt="¿Cómo se computan los plazos según el Art. 171 y cuál es el plazo de gracia?">Cómputo Art. 171</button>
+                <button class="quick-chip" data-prompt="¿Cómo funciona el sorteo de jueces de la OGA en el Sistema de Gestión de Flujo de Casos?">Sorteo OGA</button>
+                <button class="quick-chip" data-prompt="¿Qué providencias de mero trámite puede firmar la OfiJu y qué oficios son exclusivos del juez?">Mero trámite vs Juez</button>
+                <button class="quick-chip" data-prompt="¿Cuál es el plazo límite para solicitar juicio abreviado y qué pasa si el juez lo rechaza?">Juicio abreviado</button>
+                <button class="quick-chip" data-prompt="¿Qué exige la Acordada 14565 sobre bienes secuestrados y actas audiovisuales?">Secuestros y video</button>
+              </div>
+
+              <form id="chatForm" class="chat-input-bar">
+                <input id="chatInput" class="input" type="text" placeholder="Escribe tu consulta procesal sobre plazos, audiencias, CPP Salta o Acordada 14565..." autocomplete="off" />
+                <button class="btn btn-primary" type="submit">Enviar</button>
+              </form>
+            </div>
+          </div>
+        </section>
+        <!-- =========================================================
+             TAB 6: TUTOR AMIGABLE LEXSALI
+             ========================================================= -->
+        <section id="tab-lexsali" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">🎓 Lexsali — Tu Guía Amigable Paso a Paso</h2>
+              <p class="section-desc">Aprende cada proceso penal de Salta de forma sencilla, cercana y exactamente paso por paso, con trucos de memoria, ejemplos claros y micro-preguntas interactivas.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+              <span id="lexsaliScoreBadge" class="deadline-chip">🏅 0 aciertos</span>
+              <button id="lexsaliRestartBtn" class="btn btn-outline btn-sm" type="button">🔄 Reiniciar recorrido</button>
+            </div>
+          </div>
+
+          <div id="lexsaliCourseGrid" class="route-grid"></div>
+
+          <div class="lexsali-layout">
+            <!-- Columna izquierda: Progreso y pasos del recorrido -->
+            <aside class="card lexsali-roadmap-card">
+              <div class="lexsali-progress-head">
+                <strong id="lexsaliProgressText">Paso 1 de 14</strong>
+                <span id="lexsaliProgressPct" class="deadline-chip">7%</span>
+              </div>
+              <div class="lexsali-progress-bar" aria-hidden="true">
+                <div id="lexsaliProgressFill" class="lexsali-progress-fill" style="width: 7%"></div>
+              </div>
+              <p style="margin:8px 0 12px; font-size:0.78rem; color:var(--text-soft)">Haz clic en cualquier paso para ir directo o avanza en orden con Lexsali:</p>
+              <div id="lexsaliStepList" class="lexsali-step-list"></div>
+            </aside>
+
+            <!-- Columna derecha: Aula interactiva y conversación con Lexsali -->
+            <div class="lexsali-stage">
+              <div class="lexsali-mentor-banner">
+                <div class="lexsali-avatar" aria-hidden="true">🎓</div>
+                <div style="flex:1; min-width:0">
+                  <strong style="font-size:1rem">Hola, soy Lexsali 👋</strong>
+                  <div id="lexsaliRouteSubtitle" style="font-size:0.8rem; color:#d1fae5">Te acompaño paso a paso por el Proceso Ordinario (Con Detenido)</div>
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; cursor:pointer; background:rgba(255,255,255,0.14); padding:6px 10px; border-radius:8px; color:#fff">
+                  <input id="lexsaliLiveToggle" type="checkbox" />
+                  <span>Profundizar con Gemini Notebook</span>
+                </label>
+              </div>
+
+              <!-- Tarjeta de enseñanza del paso actual -->
+              <div id="lexsaliLessonCard" class="card lexsali-lesson-card" aria-live="polite"></div>
+
+              <!-- Micro-chat amigable con Lexsali -->
+              <div class="card lexsali-chat-card">
+                <h4 style="margin:0 0 10px; font-size:0.84rem; display:flex; align-items:center; gap:6px">
+                  <span>💬 ¿Te quedó alguna duda sobre este paso? Pregúntale a Lexsali</span>
+                </h4>
+                <div id="lexsaliChatLog" class="lexsali-chat-log"></div>
+                <div class="lexsali-quick-chips">
+                  <button type="button" class="quick-chip lexsali-chip" data-q="¿Qué es la cesura del debate?">¿Qué es la cesura?</button>
+                  <button type="button" class="quick-chip lexsali-chip" data-q="¿Qué hace la OMAS en el proceso?">¿Qué hace la OMAS?</button>
+                  <button type="button" class="quick-chip lexsali-chip" data-q="¿Qué es la Carpeta Judicial Digital (CJD)?">¿Qué es la CJD?</button>
+                  <button type="button" class="quick-chip lexsali-chip" data-q="¿Cuál es la diferencia entre días hábiles y corridos según el Art. 171?">Hábiles vs corridos</button>
+                </div>
+                <form id="lexsaliChatForm" class="chat-input-bar" style="padding:10px 0 0; border-top:none; background:transparent">
+                  <input id="lexsaliChatInput" class="input" type="text" placeholder="Ej: No entendí qué pasa si vencen las 72 horas..." autocomplete="off" />
+                  <button class="btn btn-lexsali" type="submit">Preguntar a Lexsali</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+    </div><!-- /.workspace-main -->
+  </main>
+
+  <footer class="creator-footer">
+    <div class="creator-banner">
+      <span class="creator-emblem" aria-hidden="true">⚖️</span>
+      <span class="creator-text">Creado by <strong>Dr. Juan Pedro San Millan Roberts</strong></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js?v=20261221-1"></script>
+</body>
+</html>
